@@ -8,5 +8,8 @@ The Agora aims to build a graph based on the concepts and properties contained i
 It tries to find a triple like: ```?s a owl:Ontology .``` and seeks in the prefixes list an identifier that applies to the subject of the aforementioned triple pattern.
 
 ### Graph nodes (types)
-All URIs obtained as a result of the following patterns are considered as nodes:
-* ```?s a owl:Class . (if ?s is a URI)```
+All URIs obtained as a result of the following queries are considered as nodes:
+* ```SELECT ?s WHERE {?s a owl:Class } (if ?s is a URI)```
+* ```SELECT ?o WHERE {?s rdfs:subClassOf ?o } (if ?s is a URI)```
+* ```SELECT ?r ?d WHERE {?p a owl:ObjectProperty. ?p rdfs:range ?r . ?p rdfs:domain ?d} (if ?r and ?o are URIs)```
+* ```SELECT DISTINCT ?c WHERE {{?r owl:allValuesFrom ?c} UNION {?a owl:someValuesFrom ?c} UNION {?b owl:onClass ?c}}```
