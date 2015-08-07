@@ -16,5 +16,6 @@ All URIs obtained as a result of the following queries are considered as graph n
                                                     UNION {?b owl:onClass ?c}} (if ?c is an URI)```
 
 ### Graph edges (properties)
+All URIs obtained as a result of the following queries are considered as graph edges:
 * ```SELECT ?c ?d WHERE { {?c a owl:ObjectProperty} UNION {?d a owl:DatatypeProperty} }```
 * ```SELECT ?p WHERE { ?r a owl:Restriction. ?r owl:onProperty ?p }```
