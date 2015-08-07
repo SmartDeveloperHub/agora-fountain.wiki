@@ -14,6 +14,7 @@ All URIs obtained as a result of the following queries are considered as graph n
 * ```SELECT DISTINCT ?c WHERE {{?r owl:allValuesFrom ?c}
                                                     UNION {?a owl:someValuesFrom ?c}
                                                     UNION {?b owl:onClass ?c}} (if ?c is an URI)```
+
 ### Graph edges (properties)
 * ```SELECT ?c ?d WHERE { {?c a owl:ObjectProperty} UNION {?d a owl:DatatypeProperty} }```
 * ```SELECT ?p WHERE { ?r a owl:Restriction. ?r owl:onProperty ?p }```
