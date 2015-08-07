@@ -9,7 +9,8 @@ It tries to find a triple like: ```?s a owl:Ontology .``` and seeks in the prefi
 
 ### Graph nodes (types)
 All URIs obtained as a result of the following queries are considered as nodes:
-* ```SELECT ?s WHERE {?s a owl:Class } (if ?s is an URI)```
-* ```SELECT ?o WHERE {?s rdfs:subClassOf ?o } (if ?s is an URI)```
-* ```SELECT ?r ?d WHERE {?p a owl:ObjectProperty. ?p rdfs:range ?r . ?p rdfs:domain ?d} (if ?r and ?o are URIs)```
-* ```SELECT DISTINCT ?c WHERE {{?r owl:allValuesFrom ?c} UNION {?a owl:someValuesFrom ?c} UNION {?b owl:onClass ?c}}```
+* ```SELECT DISTINCT ?c ?x WHERE {{?c a owl:Class} UNION {?c rdfs:subClassOf ?x}} (if ?c and ?x are URIs)```
+* ```SELECT DISTINCT ?r ?d WHERE {?p a owl:ObjectProperty. {?p rdfs:range ?r .} UNION {?p rdfs:domain ?d.}} (if ?r and ?d are URIs)```
+* ```SELECT DISTINCT ?c WHERE {{?r owl:allValuesFrom ?c}
+                                                    UNION {?a owl:someValuesFrom ?c}
+                                                    UNION {?b owl:onClass ?c}} (if ?c is an URI)```
