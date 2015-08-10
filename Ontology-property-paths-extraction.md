@@ -23,4 +23,5 @@ All URIs obtained as a result of the following queries are considered as graph e
 #### Edge sources (domain)
 All concept URIs obtained as a result of the following queries as considered as the domain of a given property (edge):
 * ```SELECT ?c WHERE { ?p rdfs:domain ?c.  OPTIONAL {?s rdfs:subClassOf ?c }  }```
+
 #### Edge targets (range)
