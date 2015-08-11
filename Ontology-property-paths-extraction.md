@@ -9,7 +9,7 @@ It tries to find a triple like: ```?s a owl:Ontology .``` and seeks in the prefi
 
 ### Graph nodes (types)
 All URIs obtained as a result of the following queries are considered as graph nodes:
-* ```SELECT DISTINCT ?c ?x WHERE {
+* ```SELECT DISTINCT ?c ?x WHERE {\n
              {?c a owl:Class FILTER(isURI(?c))}
              OPTIONAL
              {?c rdfs:subClassOf ?x FILTER(isURI(?x))}
