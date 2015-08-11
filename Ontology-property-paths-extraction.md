@@ -23,4 +23,4 @@ All concept URIs (**plus** all their superclasses) obtained as a result of the f
 
 #### Edge targets (range of P)
 All concept URIs (**plus all their superclasses) obtained as a result of the following query are considered as the range of a given property (P):
-* ```SELECT DISTINCT ?r WHERE { {%s rdfs:range ?r} UNION { ?d owl:onProperty %s. ?d owl:allValuesFrom ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:someValuesFrom ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:onClass ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:onDataRange ?r. FILTER (isURI(?r)) } }
+* ```SELECT DISTINCT ?r WHERE { {%s rdfs:range ?r} UNION { ?d owl:onProperty %s. ?d owl:allValuesFrom ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:someValuesFrom ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:onClass ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:onDataRange ?r. FILTER (isURI(?r)) } }```
