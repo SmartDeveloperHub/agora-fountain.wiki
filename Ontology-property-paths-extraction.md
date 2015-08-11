@@ -17,8 +17,10 @@ All URIs obtained as a result of the following queries are considered as graph n
 All URIs obtained as a result of the following query are considered as graph edges:
 * ```SELECT DISTINCT ?o ?d WHERE { { ?o a owl:ObjectProperty } UNION { ?d a owl:DatatypeProperty } UNION { ?r a owl:Restriction . ?r owl:onProperty ?o } }```
 
-#### Edge sources (domain)
-All concept URIs obtained as a result of the following query as considered as the domain of a given property (edge) **plus** all their superclasses:
-* ```SELECT DISTINCT ?c WHERE { { %s rdfs:domain ?c } UNION { ?c rdfs:subClassOf [ owl:onProperty %s ] } FILTER (isURI(?c)) }```
+#### Edge sources (domain of P)
+All concept URIs (**plus** all their superclasses) obtained as a result of the following query are considered as the domain of a given property (P):
+* ```SELECT DISTINCT ?c WHERE { { <P> rdfs:domain ?c } UNION { ?c rdfs:subClassOf [ owl:onProperty <P> ] } FILTER (isURI(?c)) }```
 
-#### Edge targets (range)
+#### Edge targets (range of P)
+All concept URIs (**plus all their superclasses) obtained as a result of the following query are considered as the range of a given property (P):
+* ```SELECT DISTINCT ?r WHERE { {%s rdfs:range ?r} UNION { ?d owl:onProperty %s. ?d owl:allValuesFrom ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:someValuesFrom ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:onClass ?r. FILTER (isURI(?r)) } UNION { ?d owl:onProperty %s. ?d owl:onDataRange ?r. FILTER (isURI(?r)) } }
