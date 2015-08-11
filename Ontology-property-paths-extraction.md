@@ -28,4 +28,5 @@ All concept URIs (**plus all their superclasses) obtained as a result of the fol
 #### Inverse properties
 All those properties whose inverse it is defined in the ontology are correctly interpreted after getting the result of the following query:
 * ```SELECT ?i WHERE { { %s owl:inverseOf ?i } UNION { ?i owl:inverseOf %s } }```
+
 The effect of this is that the domain and range of the inverse property follows the information obtained about P; the range and domain are inverted accordingly.
