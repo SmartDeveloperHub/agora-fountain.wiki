@@ -9,15 +9,9 @@ It tries to find a triple like: ```?s a owl:Ontology .``` and seeks in the prefi
 
 ### Graph nodes (types)
 All URIs obtained as a result of the following queries are considered as graph nodes:
-* ```SELECT DISTINCT ?c ?x WHERE {\n
-             {?c a owl:Class FILTER(isURI(?c))}
-             OPTIONAL
-             {?c rdfs:subClassOf ?x FILTER(isURI(?x))}
-           }```
-* ```SELECT DISTINCT ?r ?d WHERE { ?p a owl:ObjectProperty. { ?p rdfs:range ?r } UNION { ?p rdfs:domain ?d } } (if ?r and ?d are URIs)```
-* ```SELECT DISTINCT ?c WHERE { { ?r owl:allValuesFrom ?c }
-                                                    UNION { ?a owl:someValuesFrom ?c }
-                                                    UNION { ?b owl:onClass ?c } } (if ?c is an URI)```
+* ```SELECT DISTINCT ?c ?x WHERE { { ?c a owl:Class FILTER(isURI(?c)) } OPTIONAL { ?c rdfs:subClassOf ?x FILTER(isURI(?x)) } }```
+* ```SELECT DISTINCT ?r ?d WHERE { ?p a owl:ObjectProperty. { ?p rdfs:range ?r FILTER(isURI(?r)) } UNION { ?p rdfs:domain ?d FILTER(isURI(?r)) } }```
+* ```SELECT DISTINCT ?c WHERE { {?r owl:allValuesFrom ?c} UNION {?a owl:someValuesFrom ?c} UNION {?b owl:onClass ?c} FILTER (isURI(?c)) }```
 
 ### Graph edges (properties)
 All URIs obtained as a result of the following queries are considered as graph edges:
