@@ -18,7 +18,7 @@ All URIs obtained as a result of the following query are considered as graph edg
 * ```SELECT DISTINCT ?o ?d WHERE { { ?o a owl:ObjectProperty } UNION { ?d a owl:DatatypeProperty } UNION { ?r a owl:Restriction . ?r owl:onProperty ?o } }```
 
 #### Edge sources (domain)
-All concept URIs obtained as a result of the following queries as considered as the domain of a given property (edge):
-* ```SELECT ?c WHERE { ?p rdfs:domain ?c.  OPTIONAL {?s rdfs:subClassOf ?c }  }```
+All concept URIs obtained as a result of the following query as considered as the domain of a given property (edge) **plus** all their superclasses:
+* ```SELECT DISTINCT ?c WHERE { { %s rdfs:domain ?c } UNION { ?c rdfs:subClassOf [ owl:onProperty %s ] } FILTER (isURI(?c)) }```
 
 #### Edge targets (range)
